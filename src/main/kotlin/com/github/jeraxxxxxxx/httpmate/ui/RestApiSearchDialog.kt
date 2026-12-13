@@ -243,8 +243,13 @@ class RestApiSearchDialog(
     private fun filter(text: String) {
         val generation = filterGeneration.incrementAndGet()
         val snapshot = allItems
-        val modality = com.intellij.openapi.application.ModalityState.stateForComponent(list)
         searchAlarm.cancelAllRequests()
+        if (text.isBlank()) {
+            currentQuery = ""
+            updateList(snapshot)
+            return
+        }
+        val modality = com.intellij.openapi.application.ModalityState.stateForComponent(list)
         searchAlarm.addRequest({
             val isCurrent = { generation == filterGeneration.get() }
             val index = searchIndex?.takeIf { it.first === snapshot }?.second ?: try {

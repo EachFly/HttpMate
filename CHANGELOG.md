@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.2.13] - 2026-12-13
+
+### Fixed / 修复
+
+- Show the first 50 REST endpoints immediately after scanning when the search field is blank. Clearing the field restores the list without waiting for the search debounce.
+- 搜索框为空时，扫描完成后立即显示前 50 条 REST 接口。清空搜索框后立即恢复列表，无需等待搜索防抖。
+- Build the search index only on the first non-blank query. Pending searches cannot overwrite the restored list.
+- 首次输入有效搜索词时才构建搜索索引，避免旧查询覆盖清空后恢复的列表。
+
+### Changed / 变更
+
+- Updated the Gradle Wrapper to 9.9.3, the IntelliJ Platform Gradle plugin to 2.20.1, the Qodana Gradle plugin to 2026.3.1 and the Qodana Action to 2026.3.2.
+- Gradle Wrapper 升级至 9.9.3，IntelliJ Platform Gradle 插件升级至 2.20.1，Qodana Gradle 插件和 Action 分别升级至 2026.3.1 和 2026.3.2。
+
 ## [1.2.12] - 2026-11-13
 
 ### Fixed / 修复
